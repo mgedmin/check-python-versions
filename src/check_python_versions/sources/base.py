@@ -32,6 +32,7 @@ class Source:
         update: UpdaterFn | None = None,
         check_pypy_consistency: bool,
         has_upper_bound: bool,
+        informational: bool = False,
     ) -> None:
         self.title = title or filename
         self.filename = filename
@@ -39,6 +40,7 @@ class Source:
         self.update = update
         self.check_pypy_consistency = check_pypy_consistency
         self.has_upper_bound = has_upper_bound
+        self.informational = informational
 
     def for_file(
         self,
@@ -54,6 +56,7 @@ class Source:
             update=self.update,
             check_pypy_consistency=self.check_pypy_consistency,
             has_upper_bound=self.has_upper_bound,
+            informational=self.informational,
             pathname=pathname,
             versions=versions,
         )
@@ -76,12 +79,14 @@ class SourceFile(Source):
         update: UpdaterFn | None = None,
         check_pypy_consistency: bool,
         has_upper_bound: bool,
+        informational: bool = False,
         pathname: str,
         versions: SortedVersionList,
     ) -> None:
         super().__init__(
             title=title, filename=filename, extract=extract, update=update,
             check_pypy_consistency=check_pypy_consistency,
-            has_upper_bound=has_upper_bound)
+            has_upper_bound=has_upper_bound,
+            informational=informational)
         self.pathname = pathname
         self.versions = versions
