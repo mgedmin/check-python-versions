@@ -4,7 +4,9 @@ Changelog
 0.25.1 (unreleased)
 -------------------
 
-- Nothing changed yet.
+- Show explicit cibuildwheel version selections from ``pyproject.toml``
+  and GitHub Actions.  `GH #37
+  <https://github.com/mgedmin/check-python-versions/issues/37>`_.
 
 
 0.25.0 (2026-10-12)

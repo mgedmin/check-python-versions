@@ -1,4 +1,5 @@
 from .appveyor import Appveyor
+from .cibuildwheel import CibuildwheelToml, CibuildwheelWorkflow
 from .github import GitHubActions
 from .manylinux import Manylinux
 from .pyproject import PyProject, PyProjectPythonRequires
@@ -20,4 +21,6 @@ ALL_SOURCES = [
     GitHubActions,
     Appveyor,
     Manylinux,
+    CibuildwheelToml,
+    CibuildwheelWorkflow,
 ]

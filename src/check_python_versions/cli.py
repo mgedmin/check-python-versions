@@ -255,6 +255,9 @@ def supported_versions_match(
     sources: list[SourceFile],
     expect: VersionList | None = None,
 ) -> bool:
+    sources = [source for source in sources if not source.informational]
+    if not sources:
+        return True
     version_sets = []
     pypy_version_sets = []
 
@@ -270,9 +273,11 @@ def supported_versions_match(
     # that matches all the other sources.
     for source in sources:
         if not source.has_upper_bound:
-            max_supported_version = max(v for vs in version_sets for v in vs)
+            max_supported_version = max(
+                (v for vs in version_sets for v in vs), default=None)
             version_sets.append({v for v in important(source.versions)
-                                 if v <= max_supported_version})
+                                 if max_supported_version is None
+                                 or v <= max_supported_version})
 
     if not expect:
         expect = version_sets[0]

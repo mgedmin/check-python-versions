@@ -71,6 +71,15 @@ you if they don't match ::
     all ok!
 
 
+The output also shows explicit cibuildwheel version selections from
+``[tool.cibuildwheel]`` and from ``CIBW_BUILD`` and ``CIBW_SKIP`` on
+``pypa/cibuildwheel`` steps in GitHub Actions ``.yml`` workflows.
+These selections describe wheel builds and do not affect the support
+consistency check.  An explicit interpreter tag such as ``cp311-*``
+can be reported even when it only builds wheels for some platforms.
+Open-ended, brace-expanded, and dynamic build selectors are omitted.
+
+
 Installation
 ------------
 
